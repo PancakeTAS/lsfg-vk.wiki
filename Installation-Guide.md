@@ -31,6 +31,70 @@ $ cmake --install build
 
 This will install to `~/.local`, which is the recommended location.
 
+### Ubuntu
+
+Install the required packages:
+```bash
+$ sudo apt-get install \
+    build-essential \
+    clang clang-tools llvm \
+    git \
+    cmake ninja-build \
+    spirv-headers libvulkan-dev
+```
+
+Clone and install updated SPIR-V headers
+```bash
+$ git clone https://github.com/KhronosGroup/SPIRV-Headers 
+$ cmake -S SPIRV-Headers -B SPIRV-Headers/build
+$ sudo cmake --build SPIRV-Headers/build --target install # careful!
+```
+
+Clone and change into the lsfg-vk directory:
+```bash
+$ git clone --recurse-submodules --depth 1 https://github.com/PancakeTAS/lsfg-vk.git 
+$ cd lsfg-vk
+```
+
+Build and install lsfg-vk:
+```
+$ cmake -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=~/.local
+$ cmake --build build
+$ cmake --install build
+```
+
+This will install to `~/.local`, which is the recommended location.
+
+### Fedora
+
+Install the required packages:
+```bash
+$ dnf install -y \
+    git \
+    clang llvm \
+    cmake ninja-build \
+    spirv-headers-devel vulkan-headers vulkan-loader-devel
+```
+
+Clone and change into the lsfg-vk directory:
+```bash
+$ git clone --recurse-submodules --depth 1 https://github.com/PancakeTAS/lsfg-vk.git 
+$ cd lsfg-vk
+```
+
+Build and install lsfg-vk:
+```
+$ cmake -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=~/.local
+$ cmake --build build
+$ cmake --install build
+```
+
+This will install to `~/.local`, which is the recommended location.
+
 ## Installing lsfg-vk (Generic Instructions)
 
 Before you can compile lsfg-vk, you will need to install the following components:
