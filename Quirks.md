@@ -2,7 +2,7 @@ This is a list of quirks we've found in various games. If you're 100% sure you h
 
 ### Turn on VSync and limit FPS
 
-This is the first line of defense. You need to enable VSync in the game settings and ideally set an FPS cap at the render framerate (if you're doing 2x to get to 240, set it to 120).
+This is the first line of defense. You need to enable VSync in the game settings and ideally set an FPS cap at the render framerate (if you're doing 2x to get to 240, set it to 120). Note that you can set a rendercap for D3D8-12 games with `DXVK_FRAME_RATE`.
 
 ### Run the game in a window, rather than fullscreen.
 
