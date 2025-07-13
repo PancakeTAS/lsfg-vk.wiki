@@ -1,3 +1,15 @@
+
+## Known Incompatibilities
+
+### OpenGL (Zink)
+OpenGL games are fundamentally not supported. You can however use Zink to translate OpenGL to Vulkan. This method is unsupported as Zink itself is already pretty buggy. Zink might work, or it might now.
+
+---
+
+Update: Thank you for reporting everyone! I haven't seen a single bad report after all of the patches I've done, so I'm going to freeze the table below (See "Old Table"). This page will serve as a list of known incompatibilities instead.
+
+<details>
+<summary>Old Table</summary>
 The results are taken from the #linux-reports channel in the Discord channel.
 
 ### NVIDIA GPU primary
@@ -120,3 +132,4 @@ Dark Souls III _(D3D11)_|Steam|Steam Proton|Yes|Desktop Mode
 Death Stranding: Directors Cut _(D3D12)_|Steam|Steam Proton|Yes|Desktop Mode
 Cyberpunk 2077 _(D3D12)_|Steam|Steam Proton|Mode unspecified
 Yakuza 5 Remastered _(D3D11)_|Steam||Mode unspecified
+</details>
