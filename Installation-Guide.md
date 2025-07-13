@@ -11,12 +11,12 @@ Here are some guides for specific distributions. If your distribution is not lis
 
 Install the required packages:
 ```bash
-$ sudo pacman -S base-devel clang llvm vulkan-headers cmake meson ninja git glslang sdl3
+$ sudo pacman -S base-devel git clang llvm cmake ninja spirv-headers vulkan-headers vulkan-icd-loader
 ```
 
 Clone and change into the lsfg-vk directory:
 ```bash
-$ git clone --depth 1 https://github.com/PancakeTAS/lsfg-vk
+$ git clone --recurse-submodules --depth 1 https://github.com/PancakeTAS/lsfg-vk.git 
 $ cd lsfg-vk
 ```
 
@@ -34,12 +34,10 @@ This will install to `~/.local`, which is the recommended location.
 ## Installing lsfg-vk (Generic Instructions)
 
 Before you can compile lsfg-vk, you will need to install the following components:
-- Traditional build tools, including **sed** and **git**.
+- Traditional build tools, including **git**.
 - **Clang** compiler (compiling with GCC is not currently supported) 
-- Vulkan headers
-- **CMake**, **meson** and **ninja** build systems
-- **SDL2** or **SDL3** or **GLFW** (for DXVK’s WSI backends)
-- **glslang** (provides `glslangValidator`)
+- SPIRV headers, Vulkan headers
+- **CMake** and **ninja** build systems
 
 Download Lossless Scaling on Steam, then download lsfg-vk and `cd` into it.
 
