@@ -1,0 +1,23 @@
+Install the required packages:
+```bash
+$ sudo pacman -S base-devel git clang llvm cmake ninja spirv-headers vulkan-headers vulkan-icd-loader
+```
+
+Clone and change into the lsfg-vk directory:
+```bash
+$ git clone --recurse-submodules --depth 1 https://github.com/PancakeTAS/lsfg-vk.git
+$ cd lsfg-vk
+```
+
+Build and install lsfg-vk:
+```bash
+$ cmake -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=~/.local
+$ cmake --build build
+$ cmake --install build
+```
+
+This will install to `~/.local`, which is the recommended location.
+
+Move onto [this](https://github.com/PancakeTAS/lsfg-vk/wiki/Verifying-the-installation) page to verify your installation.
