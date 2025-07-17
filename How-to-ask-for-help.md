@@ -1,0 +1,49 @@
+If you're encountering any issue with lsfg-vk, follow this guide to report your findings properly.\
+It doesn't help if you say "it doesn't work" or "this is broken". You need to provide as much information as possible.
+
+With the latest version of lsfg-vk, a debug build is no longer required (unless you're going knee-deep into debugging)
+
+Second, you should install the Vulkan Validation Layers. Depending on your Linux distro the command for this might vary:
+```bash
+# on Arch Linux-based systems
+sudo pacman -S vulkan-validation-layers
+# on Ubuntu/Debian
+sudo apt install vulkan-validationlayers
+# on Fedora
+sudo dnf install vulkan-validation-layers
+# on NixOS (temporary)
+nix-shell -p vulkan-validation-layers
+```
+
+Now let's enable the debug logging. You can do this by setting the following environment variables:
+- `VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation`
+- `VK_LOADER_DEBUG=all`
+
+If you're running the game from your command line, you might want to write the output to a file, rather than just the console. Add `2>&1 | tee output.log` to your command, it should look something like this:
+```bash
+VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LOADER_DEBUG=all <your app> 2>&1 | tee output.log
+```
+
+If you're running on Steam, you should clear the log file before starting the app and don't need to specify the option above:
+```bash
+$ truncate -s 0 ~/.steam/steam/logs/console-linux.txt
+# then launch the game from the menu
+```
+
+And change your launch options to:
+```bash
+VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LOADER_DEBUG=all %command%
+```
+
+Send `output.log` or the `console-linux.txt` alongside your other findings.
+
+Include all the information about your environment:
+1. What Linux distro are you on?
+2. How familiar are you with Linux? (Let us know if you're a newcomer!)
+3. How did you obtain the liblsfg-vk.so file? How did you compile it?
+4. Are you running the game through Steam? Have you tried running it without Steam from the command line?
+5. Is the game running natively on Linux or in Proton? (Is it a Windows game, or does it have a Linux version?)
+6. Are you using gamescope?
+
+Detail exactly what you're encountering. Attach photos and videos if possible. Tell us if it worked before.\
+If you've done all that, send your message and wait patiently, I'm extremely busy! <3
