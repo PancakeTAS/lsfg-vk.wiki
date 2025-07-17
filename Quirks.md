@@ -1,4 +1,4 @@
-This is a list of quirks we've found in various games. If you're 100% sure you have installed lsfg-vk correctly (verify through logs), try the following list.
+Together with the community I've found a bunch of quirks with various games. If you're encountering issues, try applying any or all of the suggestions below and see if they fix your issue.
 
 ### Turn on VSync and limit FPS
 
@@ -29,7 +29,7 @@ If you're using mangohud, it too can disable vsync and break the game. Remove it
 This project only works for Vulkan games, so you have to rely on Zink to translate OpenGL to Vulkan. You can do this by setting these environment variables:
 `__GLX_VENDOR_LIBRARY_NAME=mesa MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink`
 
-If your game now freezes or breaks in other ways, there's unfortunately not much we can do about it.
+If your game now freezes or breaks in other ways, there's unfortunately not much I can do about it.
 
 ### Use PROTON_USE_WOW64 for 32-bit games
 
@@ -37,4 +37,4 @@ lsfg-vk does not load on 32-bit games, but some people have found that switching
 
 ### If mangohud does not detect generated frames
 
-This is intended(-ish?) behavior, there's nothing we can do about it.
+This is intended(-ish?) behavior, there's nothing I can do about it.
