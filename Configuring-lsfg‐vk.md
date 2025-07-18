@@ -1,60 +1,94 @@
-Configuring lsfg-vk is done by environment variables. Let's quickly go through setting an environment variable:
-1. If you're running from the command line, put the environment variables in this format before the command you are running:
-  ```bash
-  $ VARIABLE_NAME="value" EXAMPLE_PATH="/path/to/something" NUMBER_VARIABLE=5 command
-  ```
-2. If you're running through Steam, add the environment variables followed by `%COMMAND% into the launch arguments:
-  ```bash
-  SOME_VARIABLE=1 %COMMAND%
-  ```
+## Configuring lsfg-vk
 
-### Supported environment variables
+>[!NOTE]
+> Sorry in advance! An easy-to-use GUI is in the works but will take a while to complete. If you want to mostly replicate the old behavior, read the `LSFG_PROCESS` section carefully.
 
-The following is a table of supported environment variables, their usage and recommended values, as well as some notes.
-Variable|Recommended Value|Description|Notes
--|-|-|-
-`ENABLE_LSFG`|1|Enables the frame generation layer.|
-`LSFG_MULTIPLIER`|2-4|Traditional FPS multiplier value.|If you set this value higher than your hardware supports, your game will crash. Try lowering this if you encounter any issues.
-`LSFG_DLL_PATH`||Override where lsfg-vk looks for Lossless Scaling. Specify the Lossless.dll file here, if you installed LS in a different location.
-`LSFG_LOG_DEBUG`||List of modules to enable debugging for.|This only works on Debug builds.
-`LSFG_LOG_FILE`||Write all messages to a file in addition to the console|
-`LSFG_HDR`|1 when using HDR|Switches the shaders to HDR mode (scRGB not supported)|Do not set this flag if you're not using HDR
-`LSFG_FLOW_SCALE`|1.0|Lowers the flow scale, where 1.0 equals 100% and 0.25 equals 25%. This can improve performance|Use the benchmark to figure out what your system can handle.
-`LSFG_PERF_MODE`||Enable performance mode, which can as much as quintuple the performance.|
+lsfg-vk is configured via `~/.config/lsfg-vk/conf.toml`. Open it up in your favorite text editor. The configuration should look something like this:
+```toml
+version = 1
+[global]
+# override the location of Lossless Scaling
+# dll = "/games/Lossless Scaling"
 
-Usually, specifying `ENABLE_LSFG=1` and `LSFG_MULTIPLIER` is enough:
+# [[game]] # example entry
+# exe = "Game.exe"
+# env = "SteamDeck=0"
+#
+# multiplier = 3
+# flow_scale = 0.7
+# performance_mode = true
+# hdr_mode = false
+#
+# experimental_present_mode = fifo
+# experimental_fps_limit = 48
+
+[[game]] # default vkcube entry
+exe = "vkcube"
+
+multiplier = 4
+performance_mode = true
+
+[[game]] # default benchmark entry
+exe = "benchmark"
+
+multiplier = 4
+performance_mode = false
+
+[[game]] # override Genshin Impact
+exe = "Genshin"
+
+multiplier = 3
 ```
-$ ENABLE_LSFG=1 LSFG_MULTIPLIER=4 vkcube
-```
 
-### Benchmark
+You can override the path to the configuration with the environment variable `LSFG_CONFIG`.
 
-If you want to see how well lsfg-vk performs on your system, you can use the integrated benchmark. Run the process like this:
+The configuration is split into sections. You have a `[global]` section at the top, followed by as many `[[game]]` sections as you wish (note the double brackets).
+
+The global section is used for setting up the layer as a whole. These are the properties you can set there:
+Property|Recommended Value|Description
+-|-|-
+`dll`|Path to `Lossless.dll` or empty|If you didn't install Lossless Scaling into traditional directories, you can override the path to the `Lossless.dll` file within the game files using this property
+
+The game section is where stuff gets interesting:
+Property|Recommended Value|Description
+-|-|-
+`env`||Set additional environment variables using this format: `VARIABLE='long value' ALSOVARIABLE=2`
+`multiplier`|(1, )2, 3, 4|Double, triple or quadruple your FPS. You can go as high as you want.
+`flow_scale`|0.25 to 1.0|Lowers the resolution of the internal image used for motion estimation. This can improve performance, although `performance_mode` is preferred.
+`performance_mode`|`true` or `false`|Switches the frame generation model to much lighter one. This can massively improve performance (between 2x to 8x as fast, depending on the resolution). Loses a slight bit of quality
+`hdr_mode`|1 when using HDR|Switches the shaders to HDR mode (scRGB not supported). Do NOT set this flag when not using HDR
+`experimental_present_mode`|`vsync`/`fifo` or `mailbox` or `immediate`|Overrides the present mode without altering synchronization logic. Very experimental.
+`experimental_fps_limit`||Try to override the FPS limit on DXVK and VKD3D games BEFORE applying lsfg-vk
+
+In addition to the above properties, each `[[game]]` section additionaly has the `exe` property, which might be a little bit confusing to newcomers. The `exe` property is matched against the end of the running program's path, or the command name. If you run `vkcube`, then the path will likely be `/usr/bin/vkcube` and the command name `vkcube`. You can now decide to set `exe` to `vkcube` (exact match with the command name) or something like `bin/vkcube` (matches the end of the path).
+
+Why is this necessary? When you launch an app through wine/proton, the path will be `/usr/bin/something/wine` and NOT the actual game. This is why you need the game's command name.
+Open up your game, then paste this command into it. To the right of the column will be the command name, you should see your game in here.
 ```bash
-$ LD_PRELOAD=~/.local/lib/liblsfg-vk.so LSFG_BENCHMARK=1 (...) /bin/echo -n
-```
-Instead of `(...)` you can specify the flags above as well as `LSFG_EXTENT_WIDTH` and `LSFG_EXTENT_HEIGHT` which change the resolution of the test. If you're having issues with the device selection, use `LSFG_DEVICE_UUID` to override the device used in the benchmark (The device id is 0x(vendorid)(deviceid) in decimal)
-
-The output of the test should look something like this:
-```log
-$ LD_PRELOAD=/home/pancake/.local/lib/liblsfg-vk.so LSFG_BENCHMARK=1 LSFG_EXTENT_WIDTH=2560 LSFG_EXTENT_HEIGHT=1440 LSFG_MULTIPLIER=3 LSFG_FLOW_SCALE=0.70 /bin/echo -n
-lsfg-vk(bench): Running 3x benchmark with 2560x1440 extent and flow scale of 0.7 without HDR
-lsfg-vk(bench): Benchmark context created, ready to run
-lsfg-vk(bench): 0.00% done (1/4001)
-lsfg-vk(bench): 12.50% done (501/4001)
-lsfg-vk(bench): 24.99% done (1001/4001)
-lsfg-vk(bench): 37.49% done (1501/4001)
-lsfg-vk(bench): 49.99% done (2001/4001)
-lsfg-vk(bench): 62.48% done (2501/4001)
-lsfg-vk(bench): 74.98% done (3001/4001)
-lsfg-vk(bench): 87.48% done (3501/4001)
-lsfg-vk(bench): 99.98% done (4001/4001)
-lsfg-vk(bench): Benchmark completed in 9591 ms
-lsfg-vk(bench): Time per iteration: 2.40 ms
-lsfg-vk(bench): Generation FPS: 834.32
-lsfg-vk(bench): Final FPS: 1251.49
-lsfg-vk(bench): Benchmark finished, exiting
+for pid in /proc/[0-9]*; do
+    owner=$(stat -c %U "$pid" 2>/dev/null)
+    if [[ "$owner" == "$USER" ]]; then
+        if grep -qi 'vulkan' "$pid/maps" 2>/dev/null; then
+            procname=$(cat "$pid/comm" 2>/dev/null)
+            if [[ -n "$procname" ]]; then
+                printf "PID %s: %s\n" "$(basename "$pid")" "$procname"
+            fi
+        fi
+    fi
+done
 ```
 
-It's recommended to have a game running at locked FPS to see just how fast lsfg-vk can run while a game is also running.
+If this is too complicated for you, set `exe` to whatever you like and launch the game with `LSFG_PROCESS=<the name you gave it> (...)`. Note that this solution is much less convenient as it requires editing the launch arguments.
 
+Almost every flag can be hot-reloaded, meaning you can edit the file while the game is running and it will apply instantly. As long as you have an entry in the configuration at the time of launching the game, it will work just fine. The experimental flag `experimental_fps_limit` is not hot-reloadable, simply due to how DXVK works. Obviously `env` can also not be hot-reloaded.
+
+Setting `multiplier` to 1 temporarily disables lsfg-vk.
+
+You should now know everything you need to use lsfg-vk. Check out these two pages if you want to know more:
+- [Using lsfg-vk in Flatpak](https://github.com/PancakeTAS/lsfg-vk/wiki/Using-lsfg%E2%80%90vk-in-Flatpak)
+- [Using lsfg-vk's integrated Benchmark](https://github.com/PancakeTAS/lsfg-vk/wiki/Using-lsfg%E2%80%90vk's-integrated-benchmark)
+
+If you're encountering issues with lsfg-vk in certain games, take a look at these pages:
+- [Quirks](https://github.com/PancakeTAS/lsfg-vk/wiki/Quirks)
+- [Known incompatibilities](https://github.com/PancakeTAS/lsfg-vk/wiki/Known-incompatibilities)
+- [How to ask for help](https://github.com/PancakeTAS/lsfg-vk/wiki/How-to-ask-for-help)
