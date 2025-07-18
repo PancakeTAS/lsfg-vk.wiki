@@ -92,3 +92,13 @@ If you're encountering issues with lsfg-vk in certain games, take a look at thes
 - [Quirks](https://github.com/PancakeTAS/lsfg-vk/wiki/Quirks)
 - [Known incompatibilities](https://github.com/PancakeTAS/lsfg-vk/wiki/Known-incompatibilities)
 - [How to ask for help](https://github.com/PancakeTAS/lsfg-vk/wiki/How-to-ask-for-help)
+
+### Legacy environment variables
+
+If you're still getting used to the config system, or prefer the old system for some reasons, make these quick adjustment to get your old launch script to work.
+
+Replace `ENABLE_LSFG=1` with `LSFG_LEGACY=1`, which will disable the configuration system and switch to legacy environment variables.
+
+If you've used the mesa flag to override the present mode, no need, you can use `LSFG_EXPERIMENTAL_PRESENT_MODE=fifo/vsync/immediate/mailbox` now.
+If you've used `DXVK_FRAME_RATE` to limit your framerate, you can now use `LSFG_EXPERIMENTAL_FPS_LIMIT` instead.
+And for completeness sake, `LSFG_ENV` can also be used.
