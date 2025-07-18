@@ -14,7 +14,7 @@ $ DISABLE_LSFG=1 vkcube
 
 Next, run this program again and see if the cube spins slower:
 ```bash
-$ DISABLE_LSFG=1 vkcube
+$ vkcube
 # (stop it with ctrl-c in the terminal, or Escape in the window)
 ```
 
