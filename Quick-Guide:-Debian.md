@@ -5,7 +5,9 @@ $ sudo apt-get install \
     clang clang-tools llvm \
     git \
     cmake ninja-build \
-    spirv-headers libvulkan-dev
+    libvulkan-dev \
+    xorg-dev xutils-dev \
+    libwayland-dev libxkbcommon-dev
 ```
 
 Clone and change into the lsfg-vk directory:
