@@ -5,17 +5,10 @@ $ sudo apt-get install \
     clang clang-tools llvm \
     git \
     cmake ninja-build \
-    spirv-headers libvulkan-dev
+    libvulkan-dev \
+    xorg-dev xutils-dev \
+    libwayland-dev libxkbcommon-x11-dev
 ```
-
-Clone and install updated SPIR-V headers
-```bash
-$ git clone https://github.com/KhronosGroup/SPIRV-Headers
-$ cmake -S SPIRV-Headers -B SPIRV-Headers/build
-$ sudo cmake --build SPIRV-Headers/build --target install # careful!
-```
-
-Please note that the last command will install to `/usr/local`
 
 Clone and change into the lsfg-vk directory:
 ```bash
