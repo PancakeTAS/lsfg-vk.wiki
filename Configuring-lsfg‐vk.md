@@ -12,7 +12,6 @@ version = 1
 
 # [[game]] # example entry
 # exe = "Game.exe"
-# env = "SteamDeck=0"
 #
 # multiplier = 3
 # flow_scale = 0.7
@@ -20,8 +19,6 @@ version = 1
 # hdr_mode = false
 #
 # experimental_present_mode = fifo
-# experimental_fps_limit = 48
-
 [[game]] # default vkcube entry
 exe = "vkcube"
 
@@ -52,13 +49,11 @@ Property|Recommended Value|Description
 The game section is where stuff gets interesting:
 Property|Recommended Value|Description
 -|-|-
-`env`||Set additional environment variables using this format: `VARIABLE='long value' ALSOVARIABLE=2`
 `multiplier`|(1, )2, 3, 4|Double, triple or quadruple your FPS. You can go as high as you want.
 `flow_scale`|0.25 to 1.0|Lowers the resolution of the internal image used for motion estimation. This can improve performance, although `performance_mode` is preferred.
 `performance_mode`|`true` or `false`|Switches the frame generation model to much lighter one. This can massively improve performance (between 2x to 8x as fast, depending on the resolution). Loses a slight bit of quality
 `hdr_mode`|1 when using HDR|Switches the shaders to HDR mode (scRGB not supported). Do NOT set this flag when not using HDR
 `experimental_present_mode`|`vsync`/`fifo` or `mailbox` or `immediate`|Overrides the present mode without altering synchronization logic. Very experimental.
-`experimental_fps_limit`||Try to override the FPS limit on DXVK and VKD3D games BEFORE applying lsfg-vk
 
 In addition to the above properties, each `[[game]]` section additionaly has the `exe` property, which might be a little bit confusing to newcomers. The `exe` property is matched against the end of the running program's path, or the command name. If you run `vkcube`, then the path will likely be `/usr/bin/vkcube` and the command name `vkcube`. You can now decide to set `exe` to `vkcube` (exact match with the command name) or something like `bin/vkcube` (matches the end of the path).
 
@@ -80,7 +75,7 @@ done
 
 If this is too complicated for you, set `exe` to whatever you like and launch the game with `LSFG_PROCESS=<the name you gave it> (...)`. Note that this solution is much less convenient as it requires editing the launch arguments.
 
-Almost every flag can be hot-reloaded, meaning you can edit the file while the game is running and it will apply instantly. As long as you have an entry in the configuration at the time of launching the game, it will work just fine. The experimental flag `experimental_fps_limit` is not hot-reloadable, simply due to how DXVK works. Obviously `env` can also not be hot-reloaded.
+Almost every flag can be hot-reloaded, meaning you can edit the file while the game is running and it will apply instantly. As long as you have an entry in the configuration at the time of launching the game, it will work just fine.
 
 Setting `multiplier` to 1 temporarily disables lsfg-vk.
 
@@ -100,5 +95,3 @@ If you're still getting used to the config system, or prefer the old system for 
 Replace `ENABLE_LSFG=1` with `LSFG_LEGACY=1`, which will disable the configuration system and switch to legacy environment variables.
 
 If you've used the mesa flag to override the present mode, no need, you can use `LSFG_EXPERIMENTAL_PRESENT_MODE=fifo/vsync/immediate/mailbox` now.
-If you've used `DXVK_FRAME_RATE` to limit your framerate, you can now use `LSFG_EXPERIMENTAL_FPS_LIMIT` instead.
-And for completeness sake, `LSFG_ENV` can also be used.
