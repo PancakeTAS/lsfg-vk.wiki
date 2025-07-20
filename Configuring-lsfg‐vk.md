@@ -63,7 +63,7 @@ Property|Recommended Value|Description
 In addition to the above properties, each `[[game]]` section additionaly has the `exe` property, which might be a little bit confusing to newcomers. The `exe` property is matched against the end of the running program's path, or the command name. If you run `vkcube`, then the path will likely be `/usr/bin/vkcube` and the command name `vkcube`. You can now decide to set `exe` to `vkcube` (exact match with the command name) or something like `bin/vkcube` (matches the end of the path).
 
 Why is this necessary? When you launch an app through wine/proton, the path will be `/usr/bin/something/wine` and NOT the actual game. This is why you need the game's command name.
-Open up your game, then paste this command into it. To the right of the column will be the command name, you should see your game in here.
+Open up your game in the background. Then open a terminal and paste this command into it. To the right of the colon will be the command name, you should see your game in here.
 ```bash
 for pid in /proc/[0-9]*; do
     owner=$(stat -c %U "$pid" 2>/dev/null)
