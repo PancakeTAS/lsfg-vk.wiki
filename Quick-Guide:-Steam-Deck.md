@@ -16,7 +16,7 @@ $ sudo pacman -Syy
 
 Install the required packages:
 ```bash
-$ sudo pacman -S base-devel git clang llvm cmake ninja spirv-headers vulkan-headers vulkan-icd-loader
+$ sudo pacman -S base-devel git clang llvm cmake ninja vulkan-headers vulkan-icd-loader xorg wayland wayland-protocols mesa-utils
 ```
 
 Reinstall certain system packages:
