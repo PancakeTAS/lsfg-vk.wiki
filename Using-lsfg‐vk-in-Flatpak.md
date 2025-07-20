@@ -2,6 +2,7 @@ Disclaimer: I'm not a Flatpak user.
 
 lsfg-vk can be installed as a Flatpak runtime extension. You can either use the traditional install script for this:
 ```bash
+# WORK IN PROGRESS | DO NOT USE THIS METHOD
 curl -sSf "https://pancake.gay/lsfg-vk.sh" | sh
 ```
 
