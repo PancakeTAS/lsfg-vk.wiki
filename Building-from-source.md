@@ -1,7 +1,7 @@
 Before you can compile lsfg-vk, you will need to install the following components:
 - Traditional build tools, including **git**.
 - **Clang** compiler (compiling with GCC is not currently supported)
-- SPIRV headers, Vulkan headers
+- Vulkan headers
 - **CMake** and **ninja** build systems
 
 Download lsfg-vk and `cd` into it:
