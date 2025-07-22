@@ -38,3 +38,11 @@ lsfg-vk does not load on 32-bit games, but some people have found that switching
 ### If mangohud does not detect generated frames
 
 This is intended(-ish?) behavior, there's nothing I can do about it.
+
+### Steam Deck: Lower the game resolution
+
+No idea why. Lower the game resolution and enable non-integer upscaling. Even lowering it by 2-4 pixels is enough if it's possible.
+
+### Steam Deck: Turn on any other Vulkan layer
+
+Enable mangohud (on the actual game) and don't use it... or anything else
