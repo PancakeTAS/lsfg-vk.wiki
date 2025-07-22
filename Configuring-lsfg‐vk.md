@@ -8,7 +8,7 @@ lsfg-vk is configured via `~/.config/lsfg-vk/conf.toml`. Open it up in your favo
 version = 1
 [global]
 # override the location of Lossless Scaling
-# dll = "/games/Lossless Scaling"
+# dll = "/games/Lossless Scaling/Lossless.dll"
 
 # [[game]] # example entry
 # exe = "Game.exe"
@@ -90,8 +90,16 @@ If you're encountering issues with lsfg-vk in certain games, take a look at thes
 
 ### Legacy environment variables
 
-If you're still getting used to the config system, or prefer the old system for some reasons, make these quick adjustment to get your old launch script to work.
+If you're still getting used to the config system, or prefer the old system for some reason, you can still use it!
+These are all "legacy" environment variables:
+Variable|Recommended Value|Description
+-|-|-
+`LSFG_LEGACY`|1|Set this to one to disable the config system and use environment variables instead.
+`LSFG_DLL_PATH`|Path to `Lossless.dll` or unset|If you didn't install Lossless Scaling into traditional directories, you can override the path to the `Lossless.dll` file within the game files using this property
+`LSFG_MULTIPLIER`|2, 3, 4|Double, triple or quadruple your FPS. You can go as high as you want.
+`LSFG_FLOW_SCALE`|1.0|Lowers the resolution of the internal image used for motion estimation. This can improve performance, although `performance_mode` is preferred.
+`LSFG_PERFORMANCE_MODE`|`true` or `false`|Switches the frame generation model to much lighter one. This can massively improve performance (between 2x to 8x as fast, depending on the resolution). Loses a slight bit of quality
+`LSFG_HDR_MODE`|1 when using HDR|Switches the shaders to HDR mode (scRGB not supported). Do NOT set this flag when not using HDR
+`LSFG_EXPERIMENTAL_PRESENT_MODE`|`vsync`/`fifo` or `mailbox` or `immediate`|Overrides the present mode without altering synchronization logic. Very experimental.
 
-Replace `ENABLE_LSFG=1` with `LSFG_LEGACY=1`, which will disable the configuration system and switch to legacy environment variables.
-
-If you've used the mesa flag to override the present mode, no need, you can use `LSFG_EXPERIMENTAL_PRESENT_MODE=fifo/vsync/immediate/mailbox` now.
+If you've used the mesa flag to override the present mode, you must now use `LSFG_EXPERIMENTAL_PRESENT_MODE=fifo/vsync/immediate/mailbox` instead.
