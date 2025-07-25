@@ -1,19 +1,10 @@
-Disclaimer: I'm not a Flatpak user.
-
-lsfg-vk can be installed as a Flatpak runtime extension. You can either use the traditional install script for this:
-```bash
-# WORK IN PROGRESS | DO NOT USE THIS METHOD
-curl -sSf "https://pancake.gay/lsfg-vk.sh" | sh
-```
-
-Or build the flatpak image for yourself:
+lsfg-vk can be installed as a Flatpak runtime extension. Download the latest version [here](https://github.com/PancakeTAS/lsfg-vk/releases), or build the extension for yourself:
 ```bash
 # for older runtime
 $ flatpak-builder --user --install --force-clean build flatpak/org.freedesktop.Platform.VulkanLayer.lsfgvk_23.08.yml
 # for newer runtime (install both if you're unsure)
 $ flatpak-builder --user --install --force-clean build flatpak/org.freedesktop.Platform.VulkanLayer.lsfgvk_24.08.yml
 ```
-<sup>Remove `--user` for system-wide flatpak</sup>
 
 Apps that use the respective runtimes will simply work out of the box:
 ```bash
@@ -35,4 +26,3 @@ If you want to use the configuration file, you will need to give Flatpak access 
 $ flatpak override --user --filesystem=/home/<user>/.config/lsfg-vk:rw <appid>
 $ flatpak override --user --env=LSFG_CONFIG=/home/<user>/.config/lsfg-vk/conf.toml <appid>
 ```
-<sup>Remove `--user` for system-wide flatpak</sup>
