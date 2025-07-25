@@ -22,11 +22,11 @@ $ unzip /path/to/lsfg-vk-XXX.zip
 Head over to [this page](https://github.com/PancakeTAS/lsfg-vk/wiki/Configuring-lsfg%E2%80%90vk) to configure lsfg-vk.
 
 If you want to build lsfg-vk yourself, either because you've been asked to use a development/debug build, or because you don't wish to use the above method/it didn't work, here's a few quick building quides on supported distros, as well as a generic installation guide:
-- [Quick Guide: Steam Deck](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Steam-Deck)
-- [Quick Guide: Arch Linux](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Arch-Linux)
-- [Quick Guide: Debian](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Debian)
-- [Quick Guide: Ubuntu](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Ubuntu)
-- [Quick Guide: Fedora](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Fedora)
+- [Build Guide: Steam Deck](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Steam-Deck)
+- [Build Guide: Arch Linux](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Arch-Linux)
+- [Build Guide: Debian](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Debian)
+- [Build Guide: Ubuntu](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Ubuntu)
+- [Build Guide: Fedora](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Fedora)
 - [Building from source](https://github.com/PancakeTAS/lsfg-vk/wiki/Building-from-source)
 
 After manually compiling, move onto [this](https://github.com/PancakeTAS/lsfg-vk/wiki/Verifying-the-installation) page to verify your installation.
