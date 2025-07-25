@@ -1,13 +1,27 @@
 ## Installation Guide
 
-Installing lsfg-vk can be a tricky process for a Linux newcomer, so I've tried to make it as simple as possible for those, while also keeping the manual instructions on the wiki.
+>[!WARNING]
+> As of version 0.9.0, user-wide installations are not supported anymore! If you installed an **older version** of lsfg-vk, delete these files before proceding:\
+> `~/.local/lib/liblsfg-vk.so`\
+> `~/.local/share/vulkan/implicit_layer.d/VkLayer_LS_frame_generation.json`
 
-If you are on Arch Linux, Debian, Ubuntu, Fedora, any derivates of the prior or Nix system, you can use this quick installation script:
-`curl -sSf https://pancake.gay/lsfg-vk.sh | sh`
+If you just want lsfg-vk up an running as fast as possible, head to the [Releases page](https://github.com/PancakeTAS/lsfg-vk/releases) and download the file specifically for your Linux distribution. Installing is as simple as this:
+```bash
+# if you downloaded the .deb file:
+$ sudo apt install ./lsfg-vk-XXX.deb
+# if you downloaded the .rpm file:
+$ sudo dnf install ./lsfg-vk-XXX.rpm
+# if you downloaded the .zst file:
+$ sudo pacman -U ./lsfg-vk-XXX.tar.zst
+# if you downloaded the generic .zip file:
+# (keep track of where it unzips to for uninstalling!)
+$ cd /usr/local
+$ unzip /path/to/lsfg-vk-XXX.zip
+```
 
-This script will fetch the latest build from GitHub Actions and install it on your system, it also provides an easy uninstaller. Please be careful when running random scripts from the internet, as they can contain malware.
+Head over to [this page](https://github.com/PancakeTAS/lsfg-vk/wiki/Configuring-lsfg%E2%80%90vk) to configure lsfg-vk.
 
-If you choose not to run the script or your distro is not supported, you will have to compile lsfg-vk yourself. If your distro is listed below, that means a quick installation guide has been written. If not, choose the last option.
+If you want to build lsfg-vk yourself, either because you've been asked to use a development/debug build, or because you don't wish to use the above method/it didn't work, here's a few quick building quides on supported distros, as well as a generic installation guide:
 - [Quick Guide: Steam Deck](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Steam-Deck)
 - [Quick Guide: Arch Linux](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Arch-Linux)
 - [Quick Guide: Debian](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Debian)
@@ -15,7 +29,7 @@ If you choose not to run the script or your distro is not supported, you will ha
 - [Quick Guide: Fedora](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Fedora)
 - [Building from source](https://github.com/PancakeTAS/lsfg-vk/wiki/Building-from-source)
 
-Move onto [this](https://github.com/PancakeTAS/lsfg-vk/wiki/Verifying-the-installation) page to verify your installation.
+After manually compiling, move onto [this](https://github.com/PancakeTAS/lsfg-vk/wiki/Verifying-the-installation) page to verify your installation.
 
 <!-- not ready yet
 >[!NOTE]
