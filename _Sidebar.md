@@ -1,3 +1,5 @@
+[Home](https://github.com/PancakeTAS/lsfg-vk/wiki)
+
 Installing & Configuring:
 - [Installation Guide](https://github.com/PancakeTAS/lsfg-vk/wiki/Installation-Guide)
   - [Quick Guide: Steam Deck](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Steam-Deck)
