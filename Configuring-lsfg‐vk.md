@@ -1,7 +1,17 @@
-## Configuring lsfg-vk
+If you installed `lsfg-vk-ui` as part of lsfg-vk, you can open the configuration editor either through your favorite application picker, or by running `lsfg-vk-ui` in the console. Please note that the user interface may look different on your system as it is dependent on the GTK theme.
 
->[!NOTE]
-> Sorry in advance! An easy-to-use GUI is in the works but will take a while to complete. If you want to mostly replicate the old behavior, read the `LSFG_PROCESS` section carefully.
+<img width="1443" height="835" alt="image" src="https://github.com/user-attachments/assets/9f665cc8-f7db-42ba-a6b4-53479b365f80" />
+
+On the left you can select a list of profiles. Each profile has a "Profile name", which is a string containing the command name of the program to launch. You can read more about this property below, but what you need to know is clicking the button next to it will bring up a process picker, where you can select your game and automatically extract the command name.
+
+With the profile set up, you can change the multiplier, flow scale, etc. below and it will update in real time, assuming you had created the profile prior to launching the game.
+
+If you installed Lossless Scaling in a non-default path, change the global option at the top to the Lossless.dll within Lossless Scaling. You can use the file picker on the right to navigate there.
+
+>[!TIP]
+> If the process name isn't descriptive (e.g. "GameThread" or "main"), you can launch the game with the `LSFG_PROCESS="new_name"` environment variable set. This will override the name and activate a preset via the new given name.
+
+### Configuring lsfg-vk (manual)
 
 lsfg-vk is configured via `~/.config/lsfg-vk/conf.toml`. Open it up in your favorite text editor. The configuration should look something like this:
 ```toml
