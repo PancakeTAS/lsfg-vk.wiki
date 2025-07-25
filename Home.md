@@ -4,11 +4,11 @@ This project attempts to bring one of its most commonly used features, Lossless 
 
 If you're a new user, read this guide to set up, configure and use lsfg-vk as fast as possible:
 - [Installation Guide](https://github.com/PancakeTAS/lsfg-vk/wiki/Installation-Guide)
-  - [Quick Guide: Steam Deck](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Steam-Deck)
-  - [Quick Guide: Arch Linux](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Arch-Linux)
-  - [Quick Guide: Debian](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Debian)
-  - [Quick Guide: Ubuntu](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Ubuntu)
-  - [Quick Guide: Fedora](https://github.com/PancakeTAS/lsfg-vk/wiki/Quick-Guide:-Fedora)
+  - [Build Guide: Steam Deck](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Steam-Deck)
+  - [Build Guide: Arch Linux](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Arch-Linux)
+  - [Build Guide: Debian](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Debian)
+  - [Build Guide: Ubuntu](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Ubuntu)
+  - [Build Guide: Fedora](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Fedora)
   - [Building from source](https://github.com/PancakeTAS/lsfg-vk/wiki/Building-from-source)
 - [Verifying the installation](https://github.com/PancakeTAS/lsfg-vk/wiki/Verifying-the-installation)
 - [Configuring lsfg-vk](https://github.com/PancakeTAS/lsfg-vk/wiki/Configuring-lsfg%E2%80%90vk)
