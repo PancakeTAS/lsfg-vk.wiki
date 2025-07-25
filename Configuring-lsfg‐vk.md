@@ -1,6 +1,6 @@
 If you installed `lsfg-vk-ui` as part of lsfg-vk, you can open the configuration editor either through your favorite application picker, or by running `lsfg-vk-ui` in the console. Please note that the user interface may look different on your system as it is dependent on the GTK theme.
 
-<img width="1443" height="835" alt="image" src="https://github.com/user-attachments/assets/9f665cc8-f7db-42ba-a6b4-53479b365f80" />
+<img width="1089" height="760" alt="lsfg-vk configuration editor" src="https://github.com/user-attachments/assets/46c30e11-2a12-4d63-8627-bebb39736831" />
 
 On the left you can select a list of profiles. Each profile has a "Profile name", which is a string containing the command name of the program to launch. You can read more about this property below, but what you need to know is clicking the button next to it will bring up a process picker, where you can select your game and automatically extract the command name.
 
