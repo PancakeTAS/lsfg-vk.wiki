@@ -17,7 +17,6 @@ $ sudo pacman-key --populate
 $ sudo pacman -Syy
 ```
 
-
 Install the required packages:
 ```bash
 $ sudo pacman -Syy base-devel git \
@@ -51,6 +50,8 @@ $ sudo cmake --install build
 ```
 
 This will install to `/usr/local`, which is the recommended location.
+
+Open up `/usr/share/vulkan/implicit_layer.d/VkLayer_LS_frame_generation.json` and change `liblsfg-vk.so` to `/usr/local/lib/liblsfg-vk.so`.
 
 ### Building lsfg-vk-ui
 
