@@ -108,7 +108,7 @@ Variable|Recommended Value|Description
 `LSFG_DLL_PATH`|Path to `Lossless.dll` or unset|If you didn't install Lossless Scaling into traditional directories, you can override the path to the `Lossless.dll` file within the game files using this property
 `LSFG_MULTIPLIER`|2, 3, 4|Double, triple or quadruple your FPS. You can go as high as you want.
 `LSFG_FLOW_SCALE`|1.0|Lowers the resolution of the internal image used for motion estimation. This can improve performance, although `performance_mode` is preferred.
-`LSFG_PERFORMANCE_MODE`|`true` or `false`|Switches the frame generation model to much lighter one. This can massively improve performance (between 2x to 8x as fast, depending on the resolution). Loses a slight bit of quality
+`LSFG_PERFORMANCE_MODE`|`1` or `0`|Switches the frame generation model to much lighter one. This can massively improve performance (between 2x to 8x as fast, depending on the resolution). Loses a slight bit of quality
 `LSFG_HDR_MODE`|1 when using HDR|Switches the shaders to HDR mode (scRGB not supported). Do NOT set this flag when not using HDR
 `LSFG_EXPERIMENTAL_PRESENT_MODE`|`vsync`/`fifo` or `mailbox` or `immediate`|Overrides the present mode without altering synchronization logic. Very experimental.
 
