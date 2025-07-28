@@ -1,7 +1,7 @@
 What follows is a list of 1 incompatibilities that I've identified across many games.
 
 ### OpenGL (Zink)
-OpenGL games are fundamentally not supported. You can however use Zink to translate OpenGL to Vulkan. This method is unsupported as Zink itself is already pretty buggy. Zink might work, or it might now.
+OpenGL games are fundamentally not supported. You can however use Zink to translate OpenGL to Vulkan. This method is unsupported as Zink itself is already pretty buggy. Zink might work, or it might not.
 
 *That's it... for now*
 
