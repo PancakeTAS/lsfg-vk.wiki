@@ -11,6 +11,7 @@ Download lsfg-vk and `cd` into it:
 ```bash
 $ git clone --recurse-submodules --depth 1 https://github.com/PancakeTAS/lsfg-vk.git
 $ cd lsfg-vk
+$ git checkout origin/release # switch to release branch (optional)
 ```
 
 Configure the project with CMake using the following variables:
