@@ -18,8 +18,8 @@ $ sudo apt-get install \
 Clone and change into the lsfg-vk directory:
 ```bash
 $ git clone --recurse-submodules --depth 1 https://github.com/PancakeTAS/lsfg-vk.git
-$ git checkout release # switch to release branch (optional)
 $ cd lsfg-vk
+$ git checkout origin/release # switch to release branch (optional)
 ```
 
 Build and install lsfg-vk:
