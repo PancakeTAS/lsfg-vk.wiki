@@ -26,3 +26,5 @@ If you want to use the configuration file, you will need to give Flatpak access 
 $ flatpak override --user --filesystem=/home/<user>/.config/lsfg-vk:rw <appid>
 $ flatpak override --user --env=LSFG_CONFIG=/home/<user>/.config/lsfg-vk/conf.toml <appid>
 ```
+
+Make sure `/home/<user>/.config/lsfg-vk` actually exists on your system, it should be a folder. Without it lsfg-vk will fail to create the configuration.
