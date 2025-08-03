@@ -3,6 +3,9 @@ What follows is a list of 1 incompatibilities that I've identified across many g
 ### OpenGL (Zink)
 OpenGL games are fundamentally not supported. You can however use Zink to translate OpenGL to Vulkan. This method is unsupported as Zink itself is already pretty buggy. Zink might work, or it might not.
 
+### Native 32-bit games
+Proton users can apply the workaround mentioned in the Quirks page, but native 32-bit games are unfortunately not supported.
+
 *That's it... for now*
 
 ---
