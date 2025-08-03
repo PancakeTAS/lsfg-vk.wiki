@@ -1,48 +1,29 @@
 Together with the community I've found a bunch of quirks with various games. If you're encountering issues, try applying any or all of the suggestions below and see if they fix your issue.
 
-### Turn on VSync and limit FPS
+Try these first:
+- Explicitly enable VSync in the game settings (and don't override the present mode using lsfg-vk)
+- Cap the game at a stable framerate
+- Disable variable refresh rate (VRR)
+- Disable MangoHud, VkBasalt or any other installed Vulkan layer
 
-This is the first line of defense. You need to enable VSync in the game settings and ideally set an FPS cap at the render framerate (if you're doing 2x to get to 240, set it to 120). Note that you can set a rendercap for D3D8-12 games with `DXVK_FRAME_RATE`.
+For **Wayland** users:
+- Disable tearing in your Wayland compositor ("enable" no-tearing)
+- Disable direct passthrough in your Wayland compositor (an option described as bypassing the compositor in fullscreen)
+- Run the game in a window
 
-### Run the game in a window, rather than fullscreen.
+For **OpenGL games**:
+- Try using Zink (`__GLX_VENDOR_LIBRARY_NAME=mesa MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink`)
+- If it crashes/freezes using Zink, you're out of luck :/
 
-I do mean literal windowed mode. The game should not take up your entire screen. There seem to be issues with synchronization on some titles when the game is in fullscreen mode.
+For **Steam Deck** users:
+- Launch the game using `ENABLE_GAMESCOPE_WSI=0 %command%`
+- Lower the game resolution and use non-linear scaling in the debug menu
+- _Wait for lsfg-vk 1.1.0_
 
-### Turn off tearing in your compositor
+For **32-bit games**:
+- Try using `PROTON_USE_WOW64=1` when using Proton
+- Might not work using older Proton
+- Doesn't work for native games
 
-This one only applies if you're on Wayland. The new tearing protocol can cause issues with some games. Disable it and see if it helps.
-
-### Turn off direct passthrough in your compositor
-
-This one also only applies if you're on Wayland. Some compositors have a feature that allows you to pass through the game directly to the GPU, bypassing the compositor in case of fullscreen. This has also caused issues in some games, so try disabling it.
-
-### Disable VRR
-
-lsfg-vk can cause trouble with Variable Refresh Rate (VRR) on some monitors. If you're encountering stuttering and similar issues, try disabling VRR in your monitor settings or through your compositor.
-
-### Remove mangohud
-
-If you're using mangohud, it too can disable vsync and break the game. Remove it or set `vsync=3` in its configuration.
-
-### Use Zink for OpenGL games
-
-This project only works for Vulkan games, so you have to rely on Zink to translate OpenGL to Vulkan. You can do this by setting these environment variables:
-`__GLX_VENDOR_LIBRARY_NAME=mesa MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink`
-
-If your game now freezes or breaks in other ways, there's unfortunately not much I can do about it.
-
-### Use PROTON_USE_WOW64 for 32-bit games
-
-lsfg-vk does not load on 32-bit games, but some people have found that switching to an extremely new version of Proton (such as Proton Experimental Bleeding Edge) and setting the environment variable `PROTON_USE_WOW64=1` can make some games work. If this doesn't work, you may try the Gamescope override described in the Gamescope wiki page, but it is not recommended at all.
-
-### If mangohud does not detect generated frames
-
-This is intended(-ish?) behavior, there's nothing I can do about it.
-
-### Steam Deck: Lower the game resolution
-
-No idea why. Lower the game resolution and enable non-integer upscaling. Even lowering it by 2-4 pixels is enough if it's possible.
-
-### Steam Deck: Turn on any other Vulkan layer
-
-Enable mangohud (on the actual game) and don't use it... or anything else
+If MangoHud/Steam/etc. doesn't detect generated frames
+- There's not much you can do about it except wait :P
