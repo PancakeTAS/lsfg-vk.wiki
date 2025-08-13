@@ -4,7 +4,7 @@ This project attempts to bring one of its most commonly used features, Lossless 
 
 If you're new here, read these pages to get started:
 - [Installation Guide](https://github.com/PancakeTAS/lsfg-vk/wiki/Installation-Guide)
-- [Build Guide](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide)
+- [Building from source](https://github.com/PancakeTAS/lsfg-vk/wiki/Building-from-source)
 - [Configuring lsfg-vk](https://github.com/PancakeTAS/lsfg-vk/wiki/Configuring-lsfg%E2%80%90vk)
 
 If you're encountering issues or want to read more about the project:
