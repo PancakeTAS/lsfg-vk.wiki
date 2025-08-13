@@ -1,74 +1,51 @@
-If you installed `lsfg-vk-ui` as part of lsfg-vk, you can open the configuration editor either through your favorite application picker, or by running `lsfg-vk-ui` in the console. Please note that the user interface may look different on your system as it is dependent on the GTK theme.
+After installing **lsfg-vk**, you can configure it either with the graphical configuration editor (**lsfg-vk-ui**) or manually by editing the configuration file. You may also choose to use pure environment variables.
 
-_(imagine a picture of the user interface here; github can't display it properly)_
+The first two approches are **hot-reloadable**, meaning that if lsfg-vk is **activated** when the game is started, any changes to the configuration will apply immediately.
+## Using the configuration editor
 
-On the left you can select a list of profiles. Each profile has a "Profile name", which is a string containing the command name of the program to launch. You can read more about this property below, but what you need to know is clicking the button next to it will bring up a process picker, where you can select your game and automatically extract the command name.
+If you installed **lsfg-vk-ui**, launch it from your application menu or by running `lsfg-vk-ui` in a terminal. The appearance may vary depending on your GTK theme.
 
-With the profile set up, you can change the multiplier, flow scale, etc. below and it will update in real time, assuming you had created the profile prior to launching the game.
+- **Profiles:** On the left, select or create profiles. Each profile matches a game or application by its command name or executable. You may also specify `.exe` files launched through proton or wine.
+- **Lossless.dll Path:** If Lossless Scaling is installed in a non-default location, set the path at the top using the file picker.
+- **Profile Name/Process Picker:** Use the picker button to select a running process and automatically set the profile name. Make sure the game is running in the background.
+- **Settings:** Adjust options like multiplier, flow scale, and performance mode. Changes apply in real time if the profile exists before launching the game.
 
-If you installed Lossless Scaling in a non-default path, change the global option at the top to the Lossless.dll within Lossless Scaling. You can use the file picker on the right to navigate there.
+> [!TIP]
+> If a game uses a launcher or injecting through the `.exe` file didn't work, try launching your game with `LSFG_PROCESS=custom_name`, which will override the detected process name and use the respective profile.
 
->[!TIP]
-> If the process name isn't descriptive (e.g. "GameThread" or "main"), you can launch the game with the `LSFG_PROCESS="new_name"` environment variable set. This will override the name and activate a preset via the new given name.
+##  Using the configuration file
 
-### Configuring lsfg-vk (manual)
+**lsfg-vk** uses a TOML config file at `~/.config/lsfg-vk/conf.toml`. You can override the path with the `LSFG_CONFIG` environment variable. You may delete the configuration file and launch any Vulkan app to generate a new one.
 
-lsfg-vk is configured via `~/.config/lsfg-vk/conf.toml`. Open it up in your favorite text editor. The configuration should look something like this:
-```toml
-version = 1
-[global]
-# override the location of Lossless Scaling
-# dll = "/games/Lossless Scaling/Lossless.dll"
-
-# [[game]] # example entry
-# exe = "Game.exe"
-#
-# multiplier = 3
-# flow_scale = 0.7
-# performance_mode = true
-# hdr_mode = false
-#
-# experimental_present_mode = fifo
-[[game]] # default vkcube entry
-exe = "vkcube"
-
-multiplier = 4
-performance_mode = true
-
-[[game]] # default benchmark entry
-exe = "benchmark"
-
-multiplier = 4
-performance_mode = false
-
-[[game]] # override Genshin Impact
-exe = "Genshin"
-
-multiplier = 3
-```
-
-You can override the path to the configuration with the environment variable `LSFG_CONFIG`.
-
-The configuration is split into sections. You have a `[global]` section at the top, followed by as many `[[game]]` sections as you wish (note the double brackets).
+The configuration is split in two parts, a global configuration and a game-specific configuration:
+### Global Settings
 
 The global section is used for setting up the layer as a whole. These are the properties you can set there:
-Property|Recommended Value|Description
--|-|-
-`dll`|Path to `Lossless.dll` or empty|If you didn't install Lossless Scaling into traditional directories, you can override the path to the `Lossless.dll` file within the game files using this property
 
-The game section is where stuff gets interesting:
-Property|Recommended Value|Description
--|-|-
-`multiplier`|(1, )2, 3, 4|Double, triple or quadruple your FPS. You can go as high as you want.
-`flow_scale`|0.25 to 1.0|Lowers the resolution of the internal image used for motion estimation. This can improve performance, although `performance_mode` is preferred.
-`performance_mode`|`true` or `false`|Switches the frame generation model to much lighter one. This can massively improve performance (between 2x to 8x as fast, depending on the resolution). Loses a slight bit of quality
-`hdr_mode`|1 when using HDR|Switches the shaders to HDR mode (scRGB not supported). Do NOT set this flag when not using HDR
-`experimental_present_mode`|`vsync`/`fifo` or `mailbox` or `immediate`|Overrides the present mode without altering synchronization logic. Very experimental.
+| Property  | Type    | Description                                                                                                                                                                                                                                                                              |
+| --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dll`     | path    | If you didn't install Lossless Scaling into traditional directories, you can override the path to the `Lossless.dll` file using this property.                                                                                                                                           |
+| `no_fp16` | boolean | (develop branch only!) On some older NVIDIA cards, specifically the 1000-series and older, FP16 acceleration is known to be much *slower* than traditional FP32. If you are on one of those cards, set this property to true. DO NOT TOUCH ON AMD SYSTEMS OR YOU WILL SLASH PERFORMANCE. |
 
-In addition to the above properties, each `[[game]]` section additionaly has the `exe` property, which might be a little bit confusing to newcomers. The `exe` property is matched against the end of the running program's path, or the command name. If you run `vkcube`, then the path will likely be `/usr/bin/vkcube` and the command name `vkcube`. You can now decide to set `exe` to `vkcube` (exact match with the command name) or something like `bin/vkcube` (matches the end of the path).
+### Game-specific Settings
 
-Why is this necessary? When you launch an app through wine/proton, the path will be `/usr/bin/something/wine` and NOT the actual game. This is why you need the game's command name.
-Open up your game in the background. Then open a terminal and paste this command into it. To the right of the colon will be the command name, you should see your game in here.
+The game section is where you configure behavior for specific games.
+
+| Property                    | Type                                  | Description                                                                                                                                     |
+| --------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `exe`                       | string                                | The executable name to match. This can be a fractional path to the executable, Windows executable (develop branch only!) or the command name.   |
+| `multiplier`                | integer                               | The frame generation multiplier (e.g., 2, 3, 4). You can go as high as you want. Setting this value to 1 temporarily disables lsfg-vk.          |
+| `flow_scale`                | float (0.25 to 1.0)                   | Lowers the resolution of the internal image used for motion estimation. This can improve performance, although `performance_mode` is preferred. |
+| `performance_mode`          | boolean                               | Switches to a lighter frame generation model. This can massively improve performance (2x to 8x faster) with a slight quality loss.              |
+| `hdr_mode`                  | boolean                               | Switches the shaders to HDR mode (scRGB not supported). Only set this to `true` when using HDR.                                                 |
+| `experimental_present_mode` | enum (`fifo`, `mailbox`, `immediate`) | Overrides the present mode without altering synchronization logic. Very experimental. (Note: `fifo` and `vsync` are the same thing)             |
+
+#### Finding the Correct `exe` Value
+
+The `exe` property matches the end of the running program's path or its process name. The process name is not always the exact filename; it may be a variation (e.g. `MyGame`, `MyGame.exe`, `MyGame.ex`).
+
+To find the process name, run the following script in a terminal while your game is running:
+
 ```bash
 for pid in /proc/[0-9]*; do
     owner=$(stat -c %U "$pid" 2>/dev/null)
@@ -83,33 +60,19 @@ for pid in /proc/[0-9]*; do
 done
 ```
 
-If this is too complicated for you, set `exe` to whatever you like and launch the game with `LSFG_PROCESS=<the name you gave it> (...)`. Note that this solution is much less convenient as it requires editing the launch arguments.
+Alternatively, set any name you like and launch the game with `LSFG_PROCESS=<custom_name>`.
 
-Almost every flag can be hot-reloaded, meaning you can edit the file while the game is running and it will apply instantly. As long as you have an entry in the configuration at the time of launching the game, it will work just fine.
+Please note that the development version of lsfg-vk allows you to specify the Windows executable directly, making the above script pointless.
+## Using environment variables
 
-Setting `multiplier` to 1 temporarily disables lsfg-vk.
+You may use these environment variables to enable **lsfg-vk** as well. Please note that launching a game with `LSFG_LEGACY=1` will fully disable the configuration system.
 
-You should now know everything you need to use lsfg-vk. Check out these two pages if you want to know more:
-- [Using lsfg-vk in Flatpak](https://github.com/PancakeTAS/lsfg-vk/wiki/Using-lsfg%E2%80%90vk-in-Flatpak)
-- [Using lsfg-vk's integrated Benchmark](https://github.com/PancakeTAS/lsfg-vk/wiki/Using-lsfg%E2%80%90vk's-integrated-benchmark)
-
-If you're encountering issues with lsfg-vk in certain games, take a look at these pages:
-- [Quirks](https://github.com/PancakeTAS/lsfg-vk/wiki/Quirks)
-- [Known incompatibilities](https://github.com/PancakeTAS/lsfg-vk/wiki/Known-incompatibilities)
-- [How to ask for help](https://github.com/PancakeTAS/lsfg-vk/wiki/How-to-ask-for-help)
-
-### Legacy environment variables
-
-If you're still getting used to the config system, or prefer the old system for some reason, you can still use it!
-These are all "legacy" environment variables:
-Variable|Recommended Value|Description
--|-|-
-`LSFG_LEGACY`|1|Set this to one to disable the config system and use environment variables instead.
-`LSFG_DLL_PATH`|Path to `Lossless.dll` or unset|If you didn't install Lossless Scaling into traditional directories, you can override the path to the `Lossless.dll` file within the game files using this property
-`LSFG_MULTIPLIER`|2, 3, 4|Double, triple or quadruple your FPS. You can go as high as you want.
-`LSFG_FLOW_SCALE`|1.0|Lowers the resolution of the internal image used for motion estimation. This can improve performance, although `performance_mode` is preferred.
-`LSFG_PERFORMANCE_MODE`|`1` or `0`|Switches the frame generation model to much lighter one. This can massively improve performance (between 2x to 8x as fast, depending on the resolution). Loses a slight bit of quality
-`LSFG_HDR_MODE`|1 when using HDR|Switches the shaders to HDR mode (scRGB not supported). Do NOT set this flag when not using HDR
-`LSFG_EXPERIMENTAL_PRESENT_MODE`|`vsync`/`fifo` or `mailbox` or `immediate`|Overrides the present mode without altering synchronization logic. Very experimental.
-
-If you've used the mesa flag to override the present mode, you must now use `LSFG_EXPERIMENTAL_PRESENT_MODE=fifo/vsync/immediate/mailbox` instead.
+| Variable                         | Example Value                           | Description                                       |
+|----------------------------------|-----------------------------------------|---------------------------------------------------|
+| `LSFG_LEGACY`                    | `1`                                     | Use environment variables instead of config file  |
+| `LSFG_DLL_PATH`                  | `/path/to/Lossless.dll`                 | Override Lossless.dll location                    |
+| `LSFG_MULTIPLIER`                | `2`, `3`, `4`                           | FPS multiplier                                    |
+| `LSFG_FLOW_SCALE`                | `1.0`                                   | Lower for better performance                      |
+| `LSFG_PERFORMANCE_MODE`          | `1` or `0`                              | Enable fast frame generation                      |
+| `LSFG_HDR_MODE`                  | `1`                                     | Enable HDR mode                                   |
+| `LSFG_EXPERIMENTAL_PRESENT_MODE` | `fifo`, `vsync`, `mailbox`, `immediate` | Override present mode                             |

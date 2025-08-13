@@ -1,37 +1,70 @@
-## Installation Guide
+<!-- TODO: Decky plugin, Flathub, AUR -->
 
->[!WARNING]
-> As of version 0.9.0, user-wide installations are not supported anymore! If you installed an **older version** of lsfg-vk, delete these files before proceding:\
-> `~/.local/lib/liblsfg-vk.so`\
-> `~/.local/share/vulkan/implicit_layer.d/VkLayer_LS_frame_generation.json`
+If you want to get **lsfg-vk** up and running as fast as possible, follow these steps:
+1. Buy and install [Lossless Scaling on Steam](https://store.steampowered.com/app/993090/Lossless_Scaling/).
+2. Go to the [Releases](https://github.com/PancakeTAS/lsfg-vk/releases) page and download the file suiting your Linux distribution.
+    - Download the file ending in `.deb` for distributions using DPKG (Debian, Ubuntu, Mint, etc.).
+    - Download the file ending in `.rpm` for distributions using RPM (Fedora, etc.).
+    - Download the file ending in `.tar.zst` for distributions using ALPM (Arch Linux, CachyOS, SteamOS, etc.).
+    - Otherwise download the file ending in `.zip`.
+3. Open a terminal in the folder where you downloaded the file and follow the instructions for your distribution (see below, make sure to adjust the filenames!).
+4. (Optional) If you're running Flatpak, follow the install instructions below.
+5. After installing, continue reading [this page](https://github.com/PancakeTAS/lsfg-vk/wiki/Configuring-lsfg%E2%80%90vk) to configure **lsfg-vk**x
 
-If you just want lsfg-vk up an running as fast as possible, head to the [Releases page](https://github.com/PancakeTAS/lsfg-vk/releases) and download the file specifically for your Linux distribution. Installing is as simple as this:
+Should you encounter any issues during these steps, read the [troubleshooting guide](https://github.com/PancakeTAS/lsfg-vk/wiki/How-to-ask-for-help). 
+### Distributions using DPKG (Debian, Ubuntu, Mint, etc.)
 ```bash
-# if you downloaded the .deb file:
-$ sudo apt install ./lsfg-vk-XXX.deb
-# if you downloaded the .rpm file:
-$ sudo dnf install ./lsfg-vk-XXX.rpm
-# if you downloaded the .zst file:
-$ sudo pacman -U ./lsfg-vk-XXX.tar.zst
-# if you downloaded the generic .zip file:
-# (keep track of where it unzips to for uninstalling!)
-$ cd /usr/local
-$ unzip /path/to/lsfg-vk-XXX.zip
+sudo apt install ./lsfg-vk-x.y.z-x86_64.deb
+```
+### Distributions using RPM (Fedora, etc.)
+```bash
+sudo dnf install ./lsfg-vk-x.y.z-x86_64.rpm
+```
+### Distributions using ALPM (Arch Linux, CachyOS, SteamOS, etc.)
+>[!IMPORTANT]
+>Steam Deck users need to run these commands before installing:
+> ```
+> sudo pacman-key --init
+> sudo pacman-key --populate holo
+> sudo pacman -Syy
+> ```
+
+```bash
+sudo pacman -U ./lsfg-vk-x.y.z-x86_64.tar.zst
+```
+### Other distributions
+Change into the `/usr/local` directory:
+```bash
+cd /usr/local
 ```
 
-Head over to [this page](https://github.com/PancakeTAS/lsfg-vk/wiki/Configuring-lsfg%E2%80%90vk) to configure lsfg-vk.
+Specify the full path to the zip file you downloaded:
+```bash
+unzip /path/to/lsfg-vk-x.y.z-x86_64.zip
+```
 
-If you want to build lsfg-vk yourself, either because you've been asked to use a development/debug build, or because you don't wish to use the above method/it didn't work, here's a few quick building quides on supported distros, as well as a generic installation guide:
-- [Build Guide: Steam Deck](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Steam-Deck)
-- [Build Guide: Arch Linux](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Arch-Linux)
-- [Build Guide: Debian](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Debian)
-- [Build Guide: Ubuntu](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Ubuntu)
-- [Build Guide: Fedora](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide:-Fedora)
-- [Building from source](https://github.com/PancakeTAS/lsfg-vk/wiki/Building-from-source)
+Edit the .json file that was just created using a text editor and replace the following line:
+```json
+    "library_path": "liblsfg-vk.so",
+turns into
+    "library_path": "/usr/local/lib/liblsfg-vk.so",
+```
+### Flatpak
 
-After manually compiling, move onto [this](https://github.com/PancakeTAS/lsfg-vk/wiki/Verifying-the-installation) page to verify your installation.
+> [!NOTE]
+> As of right now, this method **does not** install the graphical configuration editor **lsfg-vk-ui**.
 
-<!-- not ready yet
->[!NOTE]
-> Consider using the [Decky plugin](https://github.com/xXJSONDeruloXx/decky-lossless-scaling-vk) to install lsfg-vk on the Steam Deck. Please note that the plugin is unsupported by me!
--->
+Download *both* Flatpak files from the same page, then install both (you can omit the `--user` in a system installation):
+```bash
+flatpak --user install ./org.freedesktop.Platform.VulkanLayer.lsfg_vk_23.08.flatpak
+flatpak --user install ./org.freedesktop.Platform.VulkanLayer.lsfg_vk_24.08.flatpak
+```
+
+Next, you need to give any Flatpak app you want to use access to the **lsfg-vk** configuration directory.
+```bash
+# replace <user> with your username and <appid> with the appid (e.g. io.mpv.Mpv)
+mkdir -pv ~/.config/lsfg-vk
+flatpak override --user --filesystem=/home/<user>/.config/lsfg-vk:rw <appid>
+flatpak override --user --env=LSFG_CONFIG=/home/<user>/.config/lsfg-vk/conf.toml <appid>
+```
+
