@@ -2,7 +2,7 @@
 
 Getting started:
 - [Installation Guide](https://github.com/PancakeTAS/lsfg-vk/wiki/Installation-Guide)
-- [Build Guide](https://github.com/PancakeTAS/lsfg-vk/wiki/Build-Guide)
+- [Building from source](https://github.com/PancakeTAS/lsfg-vk/wiki/Building-from-source)
 - [Configuring lsfg-vk](https://github.com/PancakeTAS/lsfg-vk/wiki/Configuring-lsfg%E2%80%90vk)
 
 Troubleshooting & More:
