@@ -36,9 +36,10 @@ The build process is the same for all distributions.
 1. **Clone the Repository:**
 
 ```bash
-git clone --recurse-submodules [https://github.com/PancakeTAS/lsfg-vk.git](https://github.com/PancakeTAS/lsfg-vk.git)
+git clone https://github.com/PancakeTAS/lsfg-vk.git
 cd lsfg-vk
 git switch release # you may specify another branch you wish to build here 
+git submodule update --init --recursive
 ```
 
 2. **Build the project:**
